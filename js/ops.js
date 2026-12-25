@@ -81,6 +81,35 @@
     })} / user`;
   }
 
+  function perUser(count, users) {
+    return Number(users) > 0 ? (Number(count) / Number(users)).toFixed(2) : '—';
+  }
+
+  // Refreshes per active user is the number to compare: it does not move just
+  // because more people joined.
+  function renderRefreshes(refreshes) {
+    const tile = $('ops-refreshes-tile');
+    const trend = $('ops-trend-refreshes-block');
+    if (tile) tile.hidden = !refreshes;
+    const days = (refreshes && refreshes.days) || [];
+    if (trend) trend.hidden = days.length < 2;
+    if (!refreshes) return;
+    const now = refreshes.week || {};
+    const last = refreshes.last_week;
+    setText('ops-refreshes', fmt(now.refreshes));
+    setText('ops-refreshes-avg', `${perUser(now.refreshes, now.active_users)} / user`);
+    setText('ops-refreshes-people', `${fmt(now.users)} ${Number(now.users) === 1 ? 'user' : 'users'} refreshed`);
+    setText('ops-refreshes-last', last
+      ? `Last week by now: ${fmt(last.refreshes)} · ${perUser(last.refreshes, last.active_users)} / user · ${fmt(last.users)} ${Number(last.users) === 1 ? 'user' : 'users'}`
+      : 'No earlier week to compare');
+    if (days.length < 2) return;
+    bindTrend('ops-trend-refreshes', [
+      { key: 'refreshes', label: 'Refreshes', className: 'is-matchups' },
+      { key: 'users', label: 'Users who refreshed', className: 'is-users' },
+    ]);
+    if (trendPaint['ops-trend-refreshes']) trendPaint['ops-trend-refreshes'](days);
+  }
+
   function crowdShare(ready, userMatchups) {
     const user = Number(userMatchups) || 0;
     if (user <= 0) return '—';
@@ -492,6 +521,7 @@
     renderNflSync(snapshot.nfl_sync || {});
     renderCrons(snapshot.crons || []);
     renderTrends((snapshot.activity || {}).days);
+    renderRefreshes(snapshot.refreshes);
 
     flagsEl.innerHTML = '';
     if (!flags.length) {

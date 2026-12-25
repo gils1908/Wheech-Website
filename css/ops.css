@@ -176,6 +176,21 @@
   border-color: #d7ecc0;
 }
 
+.ops-refreshes {
+  margin-top: 8px;
+}
+
+.ops-refreshes[hidden] {
+  display: none;
+}
+
+.ops-refreshes__last {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wh-muted);
+}
+
 .ops-types {
   list-style: none;
   margin: 10px 0 0;
