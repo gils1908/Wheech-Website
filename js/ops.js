@@ -89,10 +89,7 @@
   // because more people joined.
   function renderRefreshes(refreshes) {
     const tile = $('ops-refreshes-tile');
-    const trend = $('ops-trend-refreshes-block');
     if (tile) tile.hidden = !refreshes;
-    const days = (refreshes && refreshes.days) || [];
-    if (trend) trend.hidden = days.length < 2;
     if (!refreshes) return;
     const now = refreshes.week || {};
     const last = refreshes.last_week;
@@ -100,14 +97,8 @@
     setText('ops-refreshes-avg', `${perUser(now.refreshes, now.active_users)} / user`);
     setText('ops-refreshes-people', `${fmt(now.users)} ${Number(now.users) === 1 ? 'user' : 'users'} refreshed`);
     setText('ops-refreshes-last', last
-      ? `Last week by now: ${fmt(last.refreshes)} · ${perUser(last.refreshes, last.active_users)} / user · ${fmt(last.users)} ${Number(last.users) === 1 ? 'user' : 'users'}`
+      ? `Last week by now:\n${fmt(last.refreshes)} · ${perUser(last.refreshes, last.active_users)} / user · ${fmt(last.users)} ${Number(last.users) === 1 ? 'user' : 'users'}`
       : 'No earlier week to compare');
-    if (days.length < 2) return;
-    bindTrend('ops-trend-refreshes', [
-      { key: 'refreshes', label: 'Refreshes', className: 'is-matchups' },
-      { key: 'users', label: 'Users who refreshed', className: 'is-users' },
-    ]);
-    if (trendPaint['ops-trend-refreshes']) trendPaint['ops-trend-refreshes'](days);
   }
 
   function crowdShare(ready, userMatchups) {
@@ -259,24 +250,38 @@
     };
   }
 
-  function niceMax(maxValue) {
-    const value = Number(maxValue) || 0;
-    if (value <= 0) return 4;
-    const head = Math.max(value, value * 1.05);
-    const exp = 10 ** Math.floor(Math.log10(head));
-    const frac = head / exp;
-    const nice = frac <= 1 ? 1 : frac <= 2 ? 2 : frac <= 4 ? 4 : frac <= 5 ? 5 : 10;
-    return nice * exp;
+  // Axes have four steps and only count whole things, so a step is never a
+  // fraction: 1, 2, 5, 10, 20, 25, 50, 100...
+  function axisMax(peak) {
+    const need = ((Number(peak) || 0) * 1.05) / 4;
+    if (need <= 1) return 4;
+    const exp = 10 ** Math.floor(Math.log10(need));
+    const step = [1, 2, 2.5, 5, 10]
+      .map((n) => n * exp)
+      .find((n) => n >= need && Number.isInteger(n));
+    return step * 4;
   }
 
-  function paintTrend(svg, tip, days, series) {
+  // Short enough for the axis margin: 500, 2.5K, 20K.
+  function axisLabel(value) {
+    return value < 1000
+      ? String(value)
+      : value.toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 2 });
+  }
+
+  // A series can use the right-hand scale (`axis: 'right'`) or appear only in the
+  // tooltip (`tipOnly`). A series with no data is left out, with its scale.
+  function paintTrend(svg, tip, days, allSeries) {
+    const tipSeries = allSeries.filter((item) => days.some((row) => row[item.key] != null));
+    const series = tipSeries.filter((item) => !item.tipOnly);
+    const rightSeries = series.filter((item) => item.axis === 'right');
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     tip.hidden = true;
     const width = svg.clientWidth;
     const height = svg.clientHeight;
     if (width < 80 || height < 80 || days.length < 2) return;
 
-    const margin = { top: 8, right: 6, bottom: 42, left: 34 };
+    const margin = { top: 8, right: rightSeries.length ? 34 : 6, bottom: 42, left: 34 };
     const plotW = width - margin.left - margin.right;
     const plotH = height - margin.top - margin.bottom;
     const g = svgEl('g', { transform: `translate(${margin.left},${margin.top})` });
@@ -309,9 +314,12 @@
       }
     }
     const xAt = (i) => pad + step * i;
-    const peak = Math.max(0, ...days.flatMap((row) => series.map((item) => Number(row[item.key]) || 0)));
-    const yMax = niceMax(peak);
-    const yAt = (value) => plotH - (value / yMax) * plotH;
+    const maxOf = (items) => axisMax(
+      Math.max(0, ...days.flatMap((row) => items.map((item) => Number(row[item.key]) || 0))),
+    );
+    const yMax = maxOf(series.filter((item) => item.axis !== 'right'));
+    const rightMax = maxOf(rightSeries);
+    const yAt = (value, axis) => plotH - (value / (axis === 'right' ? rightMax : yMax)) * plotH;
 
     for (let tick = 1; tick <= 4; tick += 1) {
       const value = (yMax / 4) * tick;
@@ -332,8 +340,18 @@
         'text-anchor': 'end',
         'dominant-baseline': 'middle',
       });
-      label.textContent = fmt(Number.isInteger(value) ? value : Number(value.toFixed(1)));
+      label.textContent = axisLabel(value);
       g.appendChild(label);
+      if (!rightSeries.length) continue;
+      const rightLabel = svgEl('text', {
+        class: `ops-trend__label ${rightSeries[0].className}`,
+        x: plotW + 8,
+        y: yAt(value),
+        'text-anchor': 'start',
+        'dominant-baseline': 'middle',
+      });
+      rightLabel.textContent = axisLabel((rightMax / 4) * tick);
+      g.appendChild(rightLabel);
     }
     g.appendChild(svgEl('line', {
       class: 'ops-trend__baseline',
@@ -372,7 +390,7 @@
     series.forEach((item) => {
       const d = days.map((row, i) => {
         const cmd = i === 0 ? 'M' : 'L';
-        return `${cmd}${xAt(i).toFixed(1)},${yAt(Number(row[item.key]) || 0).toFixed(1)}`;
+        return `${cmd}${xAt(i).toFixed(1)},${yAt(Number(row[item.key]) || 0, item.axis).toFixed(1)}`;
       }).join('');
       g.appendChild(svgEl('path', { class: `ops-trend__series ${item.className}`, d }));
     });
@@ -396,7 +414,7 @@
       guide.style.opacity = '1';
       series.forEach((item, idx) => {
         dots[idx].setAttribute('cx', String(px));
-        dots[idx].setAttribute('cy', String(yAt(Number(row[item.key]) || 0)));
+        dots[idx].setAttribute('cy', String(yAt(Number(row[item.key]) || 0, item.axis)));
         dots[idx].style.opacity = '1';
       });
       tip.replaceChildren();
@@ -404,7 +422,7 @@
       title.className = 'ops-trend__tip-date';
       title.textContent = `${parts.name}, ${parts.dateLabel}`;
       tip.appendChild(title);
-      series.forEach((item) => {
+      tipSeries.forEach((item) => {
         const line = document.createElement('p');
         line.className = 'ops-trend__tip-row';
         const name = document.createElement('span');
@@ -465,7 +483,7 @@
     }
   }
 
-  function renderTrends(days) {
+  function renderTrends(days, refreshDays) {
     const body = $('ops-trends-body');
     const empty = $('ops-trends-empty');
     const rows = Array.isArray(days) ? days.filter((row) => row && row.day) : [];
@@ -473,14 +491,25 @@
     if (body) body.hidden = !ready;
     if (empty) empty.hidden = ready;
     if (!ready) return;
+    const refreshByDay = new Map((refreshDays || []).map((row) => [row.day, row]));
+    const people = rows.map((row) => {
+      const refresh = refreshByDay.get(row.day);
+      return refresh
+        ? { ...row, refreshes: refresh.refreshes, refreshUsers: refresh.users }
+        : row;
+    });
+    const refreshKey = $('ops-trend-refreshes-key');
+    if (refreshKey) refreshKey.hidden = !people.some((row) => row.refreshes != null);
     bindTrend('ops-trend-people', [
       { key: 'users', label: 'Users', className: 'is-users' },
       { key: 'matchups', label: 'Matchups', className: 'is-matchups' },
+      { key: 'refreshes', label: 'Refreshes', className: 'is-refreshes', axis: 'right' },
+      { key: 'refreshUsers', label: 'Users who refreshed', tipOnly: true },
     ]);
     bindTrend('ops-trend-votes', [
       { key: 'votes', label: 'Votes', className: 'is-votes' },
     ]);
-    if (trendPaint['ops-trend-people']) trendPaint['ops-trend-people'](rows);
+    if (trendPaint['ops-trend-people']) trendPaint['ops-trend-people'](people);
     if (trendPaint['ops-trend-votes']) trendPaint['ops-trend-votes'](rows);
   }
 
@@ -520,7 +549,7 @@
 
     renderNflSync(snapshot.nfl_sync || {});
     renderCrons(snapshot.crons || []);
-    renderTrends((snapshot.activity || {}).days);
+    renderTrends((snapshot.activity || {}).days, (snapshot.refreshes || {}).days);
     renderRefreshes(snapshot.refreshes);
 
     flagsEl.innerHTML = '';

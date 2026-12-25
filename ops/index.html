@@ -11,7 +11,7 @@
   <link rel="icon" href="../images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/wheech-lz.css">
-  <link rel="stylesheet" href="../css/ops.css?v=refreshes">
+  <link rel="stylesheet" href="../css/ops.css?v=refreshtile">
 </head>
 <body class="ops-page">
   <div class="ops-shell">
@@ -71,6 +71,15 @@
           <p class="ops-tile__value" id="ops-votes">—</p>
           <p class="ops-tile__hint" id="ops-votes-avg"></p>
         </article>
+        <article class="ops-tile ops-refreshes" id="ops-refreshes-tile" hidden>
+          <p class="ops-tile__label">Refreshes</p>
+          <p class="ops-tile__row">
+            <span class="ops-tile__value" id="ops-refreshes">—</span>
+            <span class="ops-tile__unit" id="ops-refreshes-avg"></span>
+          </p>
+          <p class="ops-tile__hint" id="ops-refreshes-people"></p>
+          <p class="ops-refreshes__last" id="ops-refreshes-last"></p>
+        </article>
         <article class="ops-tile">
           <p class="ops-tile__label">Projection-led</p>
           <p class="ops-tile__value" id="ops-early">—</p>
@@ -81,15 +90,6 @@
           <p class="ops-tile__hint" id="ops-ready-share"></p>
         </article>
       </div>
-      <article class="ops-tile ops-refreshes" id="ops-refreshes-tile" hidden>
-        <p class="ops-tile__label">Matchup refreshes</p>
-        <p class="ops-tile__row">
-          <span class="ops-tile__value" id="ops-refreshes">—</span>
-          <span class="ops-tile__unit" id="ops-refreshes-avg"></span>
-        </p>
-        <p class="ops-tile__hint" id="ops-refreshes-people"></p>
-        <p class="ops-refreshes__last" id="ops-refreshes-last"></p>
-      </article>
       <div class="ops-card" style="margin-top:12px">
         <p class="ops-kicker">Red flags</p>
         <ul class="ops-flags" id="ops-flags"></ul>
@@ -99,7 +99,7 @@
         <p class="ops-trends__empty" id="ops-trends-empty">Daily activity will show here.</p>
         <div id="ops-trends-body" hidden>
           <div class="ops-trend">
-            <p class="ops-trend__name" id="ops-trend-people-title">Users and matchups</p>
+            <p class="ops-trend__name" id="ops-trend-people-title">Users, matchups and refreshes</p>
             <div class="ops-trend__chart">
               <svg id="ops-trend-people" role="img" aria-labelledby="ops-trend-people-title"></svg>
               <div class="ops-trend__tip" id="ops-trend-people-tip" hidden></div>
@@ -107,6 +107,7 @@
             <div class="ops-trend__legend">
               <span class="ops-trend__key"><i class="ops-trend__swatch ops-trend__swatch--users" aria-hidden="true"></i>Users</span>
               <span class="ops-trend__key"><i class="ops-trend__swatch ops-trend__swatch--matchups" aria-hidden="true"></i>Matchups</span>
+              <span class="ops-trend__key" id="ops-trend-refreshes-key" hidden><i class="ops-trend__swatch ops-trend__swatch--refreshes" aria-hidden="true"></i>Refreshes (right scale)</span>
             </div>
           </div>
           <div class="ops-trend">
@@ -114,17 +115,6 @@
             <div class="ops-trend__chart">
               <svg id="ops-trend-votes" role="img" aria-labelledby="ops-trend-votes-title"></svg>
               <div class="ops-trend__tip" id="ops-trend-votes-tip" hidden></div>
-            </div>
-          </div>
-          <div class="ops-trend" id="ops-trend-refreshes-block" hidden>
-            <p class="ops-trend__name" id="ops-trend-refreshes-title">Matchup refreshes</p>
-            <div class="ops-trend__chart">
-              <svg id="ops-trend-refreshes" role="img" aria-labelledby="ops-trend-refreshes-title"></svg>
-              <div class="ops-trend__tip" id="ops-trend-refreshes-tip" hidden></div>
-            </div>
-            <div class="ops-trend__legend">
-              <span class="ops-trend__key"><i class="ops-trend__swatch ops-trend__swatch--matchups" aria-hidden="true"></i>Refreshes</span>
-              <span class="ops-trend__key"><i class="ops-trend__swatch ops-trend__swatch--users" aria-hidden="true"></i>Users who refreshed</span>
             </div>
           </div>
         </div>
@@ -147,6 +137,6 @@
     <p class="ops-status" id="ops-status"></p>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
-  <script src="../js/ops.js?v=refreshes" defer></script>
+  <script src="../js/ops.js?v=refreshtile" defer></script>
 </body>
 </html>
