@@ -30,81 +30,203 @@
             What changed in each version of the Wheech app.
           </p>
 
-          <table class="release-table">
-            <thead>
-              <tr>
-                <th scope="col">Version</th>
-                <th scope="col">Released</th>
-                <th scope="col">Changes</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">1.0.4</th>
-                <td class="release-when">November 12, 2026 · App Store</td>
-                <td>
-                  <ul>
-                    <li>Minor bug fixes.</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">1.0.2</th>
-                <td class="release-when">October 30, 2026 · App Store</td>
-                <td>
-                  <ul>
-                    <li>Me shows your season accuracy and tier.</li>
-                    <li>Share a verdict, or save the image.</li>
-                    <li>A player whose game has started cannot be added to a new matchup.</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">1.0.1</th>
-                <td class="release-when">October 23, 2026 · App Store</td>
-                <td>
-                  <ul>
-                    <li>Ad related fixes.</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">1.0.0</th>
-                <td class="release-when">October 21, 2026 · App Store</td>
-                <td>
-                  <ul>
-                    <li>Create a start/sit matchup and search players by name.</li>
-                    <li>Vote with weekly credits and open the crowd result.</li>
-                    <li>Save the matchups you care about.</li>
-                    <li>Sign in with Google or Apple.</li>
-                    <li>A season pass removes ads.</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">1.0.0</th>
-                <td class="release-when">October 12, 2026 · Google Play</td>
-                <td>
-                  <ul>
-                    <li>Ad related fixes.</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">1.0.0</th>
-                <td class="release-when">September 26, 2026 · Google Play</td>
-                <td>
-                  <ul>
-                    <li>Create a start/sit matchup and search players by name.</li>
-                    <li>Vote with weekly credits and open the crowd result.</li>
-                    <li>Save the matchups you care about.</li>
-                    <li>Sign in with Google or Apple.</li>
-                    <li>A season pass removes ads.</li>
-                  </ul>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="release-tabs" role="tablist" aria-label="Choose your app" hidden>
+            <button type="button" class="release-tab" role="tab" id="tab-ios" aria-controls="ios" aria-selected="true">iOS</button>
+            <button type="button" class="release-tab" role="tab" id="tab-android" aria-controls="android" aria-selected="false" tabindex="-1">Android</button>
+          </div>
+
+          <section class="release-panel" id="ios" aria-labelledby="tab-ios">
+            <h2 class="release-panel__title">iOS</h2>
+            <table class="release-table">
+              <thead>
+                <tr>
+                  <th scope="col">Version</th>
+                  <th scope="col">Released</th>
+                  <th scope="col">Changes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1.1.2</th>
+                  <td class="release-when">Coming soon</td>
+                  <td>
+                    <ul>
+                      <li>Get notified when the odds shift on your matchups, up until kickoff.</li>
+                      <li>Matchups with shifted odds move to the top of My Matchups with an “Odds shifted” tag. Tap it to see the latest result.</li>
+                      <li>Choose which updates you get, or turn them off, on the “Me” page.</li>
+                      <li>Tap an orange “Updated” time to refresh a matchup.</li>
+                      <li>A cleaner “Me” page.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">1.1.1</th>
+                  <td class="release-when">November 30, 2026</td>
+                  <td>
+                    <ul>
+                      <li>New matchups show up in My Matchups right away.</li>
+                      <li>After you tap Vote More, you can finish at any time and keep the credits you earned.</li>
+                      <li>The Vote page no longer shows matchups you just voted on.</li>
+                      <li>My Matchups is easier to read with larger text sizes.</li>
+                      <li>Speed and security improvements.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">1.1.0</th>
+                  <td class="release-when">November 18, 2026</td>
+                  <td>
+                    <ul>
+                      <li>Three-player matchups: add a third player and ask the crowd to start one or two of them.</li>
+                      <li>A better layout on iPad.</li>
+                      <li>My Matchups fits more matchups on one screen.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">1.0.5</th>
+                  <td class="release-when">November 2026</td>
+                  <td>
+                    <ul>
+                      <li>The shared verdict image now matches the result screen.</li>
+                      <li>Results with 25 or more votes show the total number of votes.</li>
+                      <li>The early-voting message is gone.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">1.0.4</th>
+                  <td class="release-when">November 12, 2026</td>
+                  <td>
+                    <ul>
+                      <li>Minor bug fixes.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">1.0.2</th>
+                  <td class="release-when">October 30, 2026</td>
+                  <td>
+                    <ul>
+                      <li>The “Me” page shows your season accuracy and tier.</li>
+                      <li>Share a verdict, or save the image.</li>
+                      <li>A player whose game has started cannot be added to a new matchup.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">1.0.1</th>
+                  <td class="release-when">October 23, 2026</td>
+                  <td>
+                    <ul>
+                      <li>Ad related fixes.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">1.0.0</th>
+                  <td class="release-when">October 21, 2026</td>
+                  <td>
+                    <ul>
+                      <li>Create a start/sit matchup and search players by name.</li>
+                      <li>Vote with weekly credits and open the crowd result.</li>
+                      <li>Save the matchups you care about.</li>
+                      <li>Sign in with Google or Apple.</li>
+                      <li>A season pass removes ads.</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="release-panel" id="android" aria-labelledby="tab-android">
+            <h2 class="release-panel__title">Android</h2>
+            <table class="release-table">
+              <thead>
+                <tr>
+                  <th scope="col">Version</th>
+                  <th scope="col">Released</th>
+                  <th scope="col">Changes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1.1.2</th>
+                  <td class="release-when">Coming soon</td>
+                  <td>
+                    <ul>
+                      <li>Get notified when the odds shift on your matchups, up until kickoff.</li>
+                      <li>Matchups with shifted odds move to the top of My Matchups with an “Odds shifted” tag. Tap it to see the latest result.</li>
+                      <li>Choose which updates you get, or turn them off, on the “Me” page.</li>
+                      <li>Tap an orange “Updated” time to refresh a matchup.</li>
+                      <li>A cleaner “Me” page.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">1.1.1</th>
+                  <td class="release-when">November 27, 2026</td>
+                  <td>
+                    <ul>
+                      <li>New matchups show up in My Matchups right away.</li>
+                      <li>After you tap Vote More, you can finish at any time and keep the credits you earned.</li>
+                      <li>The Vote page no longer shows matchups you just voted on.</li>
+                      <li>My Matchups is easier to read with larger text sizes.</li>
+                      <li>Speed and security improvements.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">1.1.0</th>
+                  <td class="release-when">November 16, 2026</td>
+                  <td>
+                    <ul>
+                      <li>Three-player matchups: add a third player and ask the crowd to start one or two of them.</li>
+                      <li>A better layout on tablets.</li>
+                      <li>My Matchups fits more matchups on one screen.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">1.0.5</th>
+                  <td class="release-when">November 2026</td>
+                  <td>
+                    <ul>
+                      <li>The shared verdict image now matches the result screen.</li>
+                      <li>Results with 25 or more votes show the total number of votes.</li>
+                      <li>The early-voting message is gone.</li>
+                      <li>The “Me” page shows your season accuracy and tier.</li>
+                      <li>Share a verdict, or save the image.</li>
+                      <li>A player whose game has started cannot be added to a new matchup.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">1.0.0</th>
+                  <td class="release-when">October 12, 2026</td>
+                  <td>
+                    <ul>
+                      <li>Ad related fixes.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">1.0.0</th>
+                  <td class="release-when">September 26, 2026</td>
+                  <td>
+                    <ul>
+                      <li>Create a start/sit matchup and search players by name.</li>
+                      <li>Vote with weekly credits and open the crowd result.</li>
+                      <li>Save the matchups you care about.</li>
+                      <li>Sign in with Google or Apple.</li>
+                      <li>A season pass removes ads.</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
         </article>
       </div>
     </main>
@@ -123,5 +245,6 @@
       </div>
     </footer>
   </div>
+  <script src="js/release-notes.js"></script>
 </body>
 </html>

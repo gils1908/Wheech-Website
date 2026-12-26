@@ -1260,6 +1260,45 @@ a.store-badge:hover {
   font-weight: 800;
 }
 
+.release-tabs {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 28px;
+}
+
+.release-tabs[hidden],
+.release-panel[hidden] {
+  display: none;
+}
+
+.release-tab {
+  min-height: 44px;
+  min-width: 110px;
+  padding: 0 20px;
+  border: var(--wh-stroke) solid var(--wh-ink);
+  border-radius: var(--wh-radius-pill);
+  background: var(--wh-surface);
+  color: var(--wh-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.release-tab[aria-selected="true"] {
+  background: var(--wh-lime);
+  box-shadow: var(--wh-shadow-sm);
+}
+
+.release-tab:focus-visible {
+  outline: 3px solid var(--wh-ink);
+  outline-offset: 3px;
+}
+
+.has-release-tabs .release-panel__title {
+  display: none;
+}
+
 .release-table {
   width: 100%;
   border-collapse: collapse;
